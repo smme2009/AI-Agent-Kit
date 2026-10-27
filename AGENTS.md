@@ -71,6 +71,15 @@ AI-Agent-Config 使用 rulesync 維護供其他專案使用的共用 AI 設定�
   GitHub Release 或推送；這些操作需要使用者另行要求。
 - 已發布紀錄只修正錯誤，不把後續變更補入舊版本。
 
+# Git 分支
+
+- 分支名稱使用 `<type>/<簡短描述>`，依變更性質選擇
+  `feat`、`fix`、`docs`、`refactor` 或 `chore`。
+- 描述使用小寫英文，以連字號分隔，例如 `docs/changelog-workflow`。
+- 不以 AI 工具名稱作為前綴，例如 `codex/`。
+- 開發起點依使用者指定；未指定時，使用 `develop`。
+- 除非使用者明確要求，先建立工作分支，不直接在 `develop` 或 `master` 開發。
+
 # Git Commit
 
 ## 提交原則
