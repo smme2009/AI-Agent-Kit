@@ -71,11 +71,16 @@ AI-Agent-Config 使用 rulesync 維護供其他專案使用的共用 AI 設定�
 
 ## 正式發布
 
-- 合併至 `master` 不等於發布，內容繼續保留在 `Unreleased`。
-- 使用者要求發布且確認版本號與發布日期後，才將待發布條目移至
+- `develop` 用於整合開發；`master` 的每次更新都須對應一個版本發布。
+- 版本規範採用 [release skill](.rulesync/skills/release/SKILL.md) 的預設，
+  初始版本與 `0.x` 升版方式由使用者確認。
+- 使用者要求發布且確認版本號與發布日期後，從 `develop` 建立
+  `release/<版本號>`，將待發布條目移至
   `## [版本號] - YYYY-MM-DD`，最新版本放在上方，並保留空的 `Unreleased`。
-- 不自行推定版本號、日期，也不因整理 CHANGELOG 就建立 tag、
-  GitHub Release 或推送；這些操作需要使用者另行要求。
+- 版本文件先隨發布 PR 合併至 `master`，再於該合併 commit 建立 tag 與
+  GitHub Release；兩者完成後才算發布成功，並透過 PR 將 `master` 同步回 `develop`。
+- 完整發布要求包含必要的提交、推送、PR 合併、tag、Release 與分支同步；
+  只要求整理 CHANGELOG 或準備發布時，不擴大為完整發布。
 - 已發布紀錄只修正錯誤，不把後續變更補入舊版本。
 
 # Git 分支
@@ -83,6 +88,7 @@ AI-Agent-Config 使用 rulesync 維護供其他專案使用的共用 AI 設定�
 - 分支名稱使用 `<type>/<簡短描述>`，依變更性質選擇
   `feat`、`fix`、`docs`、`refactor` 或 `chore`。
 - 描述使用小寫英文，以連字號分隔，例如 `docs/changelog-workflow`。
+- 發布分支例外使用 `release/<版本號>`，例如 `release/0.1.0`。
 - 不以 AI 工具名稱作為前綴，例如 `codex/`。
 - 開發起點依使用者指定；未指定時，使用 `develop`。
 - 除非使用者明確要求，先建立工作分支，不直接在 `develop` 或 `master` 開發。
