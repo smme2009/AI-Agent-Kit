@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-10-28
+
 ### Added
 
 - 新增 `release` skill，統籌版本準備、發布 PR、tag 與 GitHub Release，
