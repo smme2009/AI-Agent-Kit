@@ -11,8 +11,10 @@
 | --- | --- |
 | `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查 PR 合併條件，並透過 GitHub CLI 合併。 |
+| `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 
-PR skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
+上述 skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
+`release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
 
 ## 在其他專案使用
 
@@ -38,6 +40,7 @@ rulesync generate --targets codexcli --features skills
 
 私有儲存庫需要具有讀取權限的 `GITHUB_TOKEN` 或 `GH_TOKEN` 環境變數。
 使用其他工具時，可將 `codexcli` 改為 `claudecode` 或 `opencode`。
+需要固定版本時，將 `--ref master` 改成已發布的版本 tag。
 
 更新時重新執行 fetch 與 generate 即可；fetch 預設覆寫同名來源，
 也會移除已取得 skill 目錄中遠端不存在的檔案，更新前請先檢查本地修改。
