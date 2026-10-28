@@ -5,7 +5,17 @@
 
 ## 提供內容
 
-目前主要提供以下 skills：
+共用 rules：
+
+| Rule | 用途 |
+| --- | --- |
+| [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
+| [git](.rulesync/rules/git.md) | 分支與提交原則，以及未另訂規範時的命名、訊息格式。 |
+| [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
+
+這些規則不限定專案語言或開發分支；Git 命名與訊息格式優先遵循使用端規範。
+
+主要 skills：
 
 | Skill | 用途 |
 | --- | --- |
@@ -45,10 +55,47 @@ rulesync generate --targets codexcli --features skills
 更新時重新執行 fetch 與 generate 即可；fetch 預設覆寫同名來源，
 也會移除已取得 skill 目錄中遠端不存在的檔案，更新前請先檢查本地修改。
 
+### 使用共用 rules
+
+只使用 skills 的專案不受影響。需要共用 rules 時，另行取得並預覽：
+
+```sh
+rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features rules
+rulesync generate --targets codexcli --features rules --dry-run
+```
+
+fetch 會取得 `.rulesync/rules/` 內的規則，使用前請檢查來源並保留適用內容。
+產生 rules 會更新工具的根規則檔（例如 Codex 的 `AGENTS.md`）；
+若已有手動維護的內容，先整合至使用端的 rulesync 來源，並檢查預覽結果。
+確認後執行 `rulesync generate --targets codexcli --features rules`。
+其他工具請替換 target；更新時同樣重新 fetch、預覽並產生。
+
 ## 維護本專案
 
-- 共用內容修改 `.rulesync/` 來源；`.agents/skills/` 是產生副本。
-- 修改後執行 `rulesync doctor`；需要同步 Codex skills 時，使用上方的 generate 指令。
-- 根目錄 `AGENTS.md` 直接維護，請勿透過產生 rules 的流程覆寫。
-- 本專案的分支、提交與 CHANGELOG 規範見 [AGENTS.md](AGENTS.md)。
-- 使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。
+- 共用內容修改 `.rulesync/`；本專案專屬規範修改
+  [`.rulesync.project/rules/overview.md`](.rulesync.project/rules/overview.md)，兩者均納入 Git。
+- `rulesync.jsonc` 的 `inputRoots` 依序讀取兩份來源；本專案的 `overview.md`
+  取代共用來源的同名檔案，其餘共用規則一併產生。共用來源的原始檔案保持不變。
+- Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
+  讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
+- 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
+- 根目錄 `AGENTS.md` 與 `.agents/skills/` 是產生副本，不直接修改。
+  `AGENTS.md` 納入 Git，規則來源變更時同步更新。
+- 修改後執行 `rulesync doctor`；`inputRoots` 用於 generate，
+  專案來源還需以下列暫存產生流程驗證，不只依賴 doctor。
+
+以下以 Codex rules 為例，先預覽，再於獨立暫存目錄產生與檢查：
+
+```sh
+rulesync doctor
+task_output=$(mktemp -d)
+rulesync generate --targets codexcli --features rules --output-roots "$task_output" --dry-run
+rulesync generate --targets codexcli --features rules --output-roots "$task_output"
+# 檢查 "$task_output/AGENTS.md"，確認後同步根目錄產物
+rulesync generate --targets codexcli --features rules
+```
+
+上述指令會讀取設定中的兩份來源；驗證其他工具時替換 target。
+需要同步 Codex skills 時，使用前述 `--features skills` 指令。
+格式驗證不啟動 MCP 或執行 hooks，暫存產物不提交。
+使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。

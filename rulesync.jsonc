@@ -1,9 +1,9 @@
 {
   "$schema": "https://github.com/dyoshikawa/rulesync/releases/latest/download/config-schema.json",
   "targets": [
-    "codexcli",
     "claudecode",
-    "opencode"
+    "opencode",
+    "codexcli"
   ],
   "features": [
     "rules",
@@ -12,6 +12,10 @@
     "skills",
     "hooks",
     "permissions"
+  ],
+  "inputRoots": [
+    ".rulesync",
+    ".rulesync.project"
   ],
   "outputRoots": [
     "."

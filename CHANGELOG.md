@@ -6,6 +6,13 @@
 
 ### Added
 
+- 新增 `general`、`git`、`documentation` 共用 rules，提供修改與驗證原則、
+  Git 分支與提交規範，以及文件同步要求；Git 命名與訊息格式優先遵循使用端規範。
+  只使用 skills 的專案不受影響。採用時執行
+  `rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features rules`，
+  檢查取得的規則後，以 `rulesync generate --targets codexcli --features rules --dry-run`
+  預覽，再移除 `--dry-run` 產生；其他工具請替換 target。
+  產生前須將既有手動根規則整合至使用端來源，避免覆寫遺失。
 - 新增 `release` skill，統籌版本準備、發布 PR、tag 與 GitHub Release，
   支援中斷後續作；優先遵循使用端版本規範，未定義時使用
   `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。操作 GitHub 前需安裝並登入 `gh`。
