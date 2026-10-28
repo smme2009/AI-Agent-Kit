@@ -15,6 +15,11 @@
   產生前須將既有手動根規則整合至使用端來源，避免覆寫遺失。
   專案自訂規範建議存放於 `.rulesync.project/rules/` 並納入 Git，
   在 `rulesync.jsonc` 設定 `inputRoots` 合併共用與專案來源；操作方式見 README。
+
+## [0.1.0] - 2026-10-28
+
+### Added
+
 - 新增 `release` skill，統籌版本準備、發布 PR、tag 與 GitHub Release，
   支援中斷後續作；優先遵循使用端版本規範，未定義時使用
   `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。操作 GitHub 前需安裝並登入 `gh`。
