@@ -70,6 +70,40 @@ fetch 會取得 `.rulesync/rules/` 內的規則，使用前請檢查來源並保
 確認後執行 `rulesync generate --targets codexcli --features rules`。
 其他工具請替換 target；更新時同樣重新 fetch、預覽並產生。
 
+### 自訂專案規則
+
+建議將專案專屬規則放在 `.rulesync.project/rules/`，與取得的共用來源分開，
+並將此目錄納入 Git。`.rulesync.project/` 是本專案建議的命名，
+需在使用端的 `rulesync.jsonc` 加入以下欄位，保留其他既有設定：
+
+```json
+"inputRoots": [".rulesync", ".rulesync.project"]
+```
+
+例如建立 `.rulesync.project/rules/project.md`：
+
+```markdown
+---
+root: false
+targets: ["*"]
+description: "本專案開發規範"
+globs: ["**/*"]
+---
+
+# 專案規範
+
+- 提交前執行專案指定的測試與格式檢查。
+```
+
+不同檔名的規則會一起產生；相同相對路徑則由後面的來源整份取代，
+例如 `.rulesync.project/rules/git.md` 會取代共用的 `rules/git.md`，不會逐條合併。
+只想補充規範時使用不同檔名，並明確寫出專案的約定。
+
+設定後沿用前述 generate 指令，先 `--dry-run` 再產生。
+更新共用來源仍 fetch 至 `.rulesync/`，專案自訂內容維護於 `.rulesync.project/`，
+不直接修改產生的 `AGENTS.md` 等檔案。
+多來源產生方式見 [rulesync 官方文件](https://rulesync.dyoshikawa.com/guide/separate-input-root)。
+
 ## 維護本專案
 
 - 共用內容修改 `.rulesync/`；本專案專屬規範修改
