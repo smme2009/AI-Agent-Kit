@@ -10,7 +10,7 @@
 | Rule | 用途 |
 | --- | --- |
 | [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
-| [git](.rulesync/rules/git.md) | 分支與提交原則，以及未另訂規範時的命名、訊息格式。 |
+| [git](.rulesync/rules/git.md) | 開分支前的遠端狀態確認、同步原則，以及提交與命名規範。 |
 | [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
 這些規則不限定專案語言或開發分支；Git 命名與訊息格式優先遵循使用端規範。
@@ -22,6 +22,9 @@
 | `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查 PR 合併條件，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
+
+PR 的最新來源與目標確認、變更影響及合併前檢查放在對應 skills，
+只安裝 skills 也能取得完整流程；一般 Git 行為原則則由 `git` rule 提供。
 
 上述 skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。

@@ -8,6 +8,7 @@
 
 - 新增 `general`、`git`、`documentation` 共用 rules，提供修改與驗證原則、
   Git 分支與提交規範，以及文件同步要求；Git 命名與訊息格式優先遵循使用端規範。
+  建立分支前須更新並確認遠端起點，區分本地與遠端同步狀態，避免使用過期分支。
   只使用 skills 的專案不受影響。採用時執行
   `rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features rules`，
   檢查取得的規則後，以 `rulesync generate --targets codexcli --features rules --dry-run`
@@ -15,6 +16,13 @@
   產生前須將既有手動根規則整合至使用端來源，避免覆寫遺失。
   專案自訂規範建議存放於 `.rulesync.project/rules/` 並納入 Git，
   在 `rulesync.jsonc` 設定 `inputRoots` 合併共用與專案來源；操作方式見 README。
+
+### Fixed
+
+- 補強 `create-pr` 與 `merge-pr` skills 的遠端來源與目標確認，以及目標分支變動後的
+  CHANGELOG、版本與產物檢查；只使用 skills 的專案也會執行這些步驟。
+  更新 skills 來源後，先以 `rulesync generate --targets codexcli --features skills --dry-run`
+  預覽，再移除 `--dry-run` 產生；其他工具請替換 target。
 
 ## [0.1.0] - 2026-10-28
 
