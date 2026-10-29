@@ -27,7 +27,7 @@ description: >-
   列出候選並詢問，不猜測目標。
 - 後續指令明確指定 PR 與 `--repo`，避免依賴目前目錄的預設選擇。
 - 使用 `gh pr view --json` 取得標題、狀態、來源與目標分支、
-  `headRefOid`、`isDraft`、`mergeable`、`mergeStateStatus`、
+  `headRefOid`、`baseRefOid`、`isDraft`、`mergeable`、`mergeStateStatus`、
   `reviewDecision` 與 `statusCheckRollup`，核對是否符合使用者要求。
 - 已合併時回報既有結果；已關閉但未合併時停止，不自行重新開啟。
 - Draft PR 停止並說明狀態，不自行標記為可審閱。
@@ -36,6 +36,12 @@ description: >-
 
 # 檢查合併條件
 
+- 以遠端來源與目標的最新 commit 核對檢查結果；需要本地比較時先 fetch，
+  不以本地同名分支代替遠端狀態。無法取得最新資訊時，回報未知並停止合併。
+- 目標分支在先前驗證後有變動時，確認既有驗證是否仍適用，
+  並針對受影響的 CHANGELOG、版本資訊或產生檔案檢查合併結果。
+  沒有文字衝突不代表內容正確；若新條目會落入已發布版本或仍有必要修正，
+  回報阻礙，不在修正完成前合併。
 - 使用 `gh pr checks` 檢查 CI，並以 `--required` 區分必要檢查。
 - 確認必要檢查、必要審閱與分支保護條件均已滿足。
   不因為某個專案沒有要求審閱，就額外要求所有 PR 都必須取得核准。
@@ -60,7 +66,7 @@ description: >-
 # 執行與確認
 
 - 合併前簡要告知 PR、分支方向、合併方式與檢查摘要。
-- 執行前重新確認 PR 狀態、目標分支與 `headRefOid`。
+- 執行前重新確認 PR 狀態、目標分支、`headRefOid` 與 `baseRefOid`。
   若與剛才檢查的內容不同，重新評估，不沿用舊結果。
 - 使用 `gh pr merge`，並加上 `--match-head-commit <已檢查的 SHA>`，
   限定合併剛才確認的來源 commit。
