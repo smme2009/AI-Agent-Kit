@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-29
+
 ### Added
 
 - 新增 `general`、`git`、`documentation` 共用 rules，提供修改與驗證原則、
