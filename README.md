@@ -109,6 +109,14 @@ globs: ["**/*"]
 
 ## 維護本專案
 
+新 clone 或 worktree 在首次開啟 Codex 前，先在專案根目錄產生規則與技能：
+
+```sh
+rulesync generate --targets codexcli --features rules,skills
+```
+
+- 根目錄 `AGENTS.md` 與 `.agents/skills/` 由 Git 忽略，在本機產生。來源更新後，
+  重新執行上方指令。
 - 共用內容修改 `.rulesync/`；本專案專屬規範修改
   [`.rulesync.project/rules/overview.md`](.rulesync.project/rules/overview.md)，兩者均納入 Git。
 - `rulesync.jsonc` 的 `inputRoots` 依序讀取兩份來源；本專案的 `overview.md`
@@ -116,8 +124,6 @@ globs: ["**/*"]
 - Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
   讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
-- 根目錄 `AGENTS.md` 與 `.agents/skills/` 是產生副本，不直接修改。
-  `AGENTS.md` 納入 Git，規則來源變更時同步更新。
 - 修改後執行 `rulesync doctor`；`inputRoots` 用於 generate，
   專案來源還需以下列暫存產生流程驗證，不只依賴 doctor。
 
@@ -128,7 +134,7 @@ rulesync doctor
 task_output=$(mktemp -d)
 rulesync generate --targets codexcli --features rules --output-roots "$task_output" --dry-run
 rulesync generate --targets codexcli --features rules --output-roots "$task_output"
-# 檢查 "$task_output/AGENTS.md"，確認後同步根目錄產物
+# 檢查 "$task_output/AGENTS.md"，確認後更新本機產物
 rulesync generate --targets codexcli --features rules
 ```
 
