@@ -11,10 +11,10 @@
 | --- | --- |
 | [overview](.rulesync/rules/overview.md) | 共用根規則。 |
 | [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
-| [git](.rulesync/rules/git.md) | 開分支前的遠端狀態確認、同步原則，以及提交與命名規範。 |
+| [git](.rulesync/rules/git.md) | 分支、遠端同步、合併與提交規範。 |
 | [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
-這些規則不限定專案語言或開發分支；Git 命名與訊息格式優先遵循使用端規範。
+技術棧、開發分支、Git 命名及提交訊息格式依各專案規範。分支合併一律保留 merge commit。
 
 主要 skills：
 
