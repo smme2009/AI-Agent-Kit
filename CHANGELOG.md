@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `create-pr` 按需更新目標分支資訊，由 `merge-pr` 在合併前檢查目標分支變動與待發布條目。
+  明確要求合併時，`merge-pr` 會單獨提交並推送必要的 CHANGELOG 更新，再以新提交重新檢查合併條件。
+- **BREAKING** 共用 Git 規範、`merge-pr` 與 `release` 一律保留 merge commit。
+  本機使用 `git merge --no-ff`，GitHub PR 使用 Merge commit。使用端若採用線性歷史，
+  須調整儲存庫、目標分支或合併佇列的設定，允許 Merge commit 後再執行合併。
+- 共用根規則改為繁體中文，技術棧、開發流程與驗證方式依使用端專案既有規範。
+
+### Removed
+
+- 移除 `project-context` 和 `planner` 初始化範例。更新共用來源後，
+  若尚有舊範例，移除對應的本機 Rulesync 來源，再重新產生技能與子代理。
+
 ## [0.2.0] - 2026-10-29
 
 ### Added
