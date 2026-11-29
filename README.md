@@ -9,6 +9,7 @@
 
 | Rule | 用途 |
 | --- | --- |
+| [overview](.rulesync/rules/overview.md) | 共用根規則。 |
 | [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
 | [git](.rulesync/rules/git.md) | 開分支前的遠端狀態確認、同步原則，以及提交與命名規範。 |
 | [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
