@@ -1,7 +1,7 @@
 ---
 root: false
 targets: ["*"]
-description: "共用 Git 分支、提交原則與訊息格式"
+description: "共用 Git 分支、同步、合併與提交規範"
 globs: ["**/*"]
 ---
 
@@ -28,6 +28,13 @@ globs: ["**/*"]
   回報時明確區分本地與遠端狀態。
 - 狀態檢查不代表授權自動 pull、merge、rebase、提交或推送；
   若需同步或修正，依使用者已授權的範圍處理，不為了消除落後狀態而擅自改動分支。
+
+# Git 合併
+
+- 分支合併須建立 merge commit。本機合併使用 `git merge --no-ff`，
+  包含將目標分支合入 PR 來源分支。
+- GitHub PR 使用 Merge commit（`gh pr merge --merge`），適用於一般、發布與發布後的分支同步 PR。
+  儲存庫或目標分支無法使用 Merge commit 時，回報限制並暫緩合併。
 
 # Git Commit
 

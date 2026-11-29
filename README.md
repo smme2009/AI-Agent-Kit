@@ -9,22 +9,23 @@
 
 | Rule | 用途 |
 | --- | --- |
+| [overview](.rulesync/rules/overview.md) | 共用根規則。 |
 | [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
-| [git](.rulesync/rules/git.md) | 開分支前的遠端狀態確認、同步原則，以及提交與命名規範。 |
+| [git](.rulesync/rules/git.md) | 分支、遠端同步、合併與提交規範。 |
 | [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
-這些規則不限定專案語言或開發分支；Git 命名與訊息格式優先遵循使用端規範。
+技術棧、開發分支、Git 命名及提交訊息格式依各專案規範。分支合併一律保留 merge commit。
 
 主要 skills：
 
 | Skill | 用途 |
 | --- | --- |
 | `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
-| `merge-pr` | 檢查 PR 合併條件，並透過 GitHub CLI 合併。 |
+| `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 
-PR 的最新來源與目標確認、變更影響及合併前檢查放在對應 skills，
-只安裝 skills 也能取得完整流程；一般 Git 行為原則則由 `git` rule 提供。
+`create-pr` 確認分支方向並整理差異。`merge-pr` 在合併前檢查目標分支變動的影響，
+並依授權處理需要更新來源分支的情況。一般 Git 行為原則由 `git` rule 提供。
 
 上述 skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
@@ -109,6 +110,14 @@ globs: ["**/*"]
 
 ## 維護本專案
 
+新 clone 或 worktree 在首次開啟 Codex 前，先在專案根目錄產生規則與技能：
+
+```sh
+rulesync generate --targets codexcli --features rules,skills
+```
+
+- 根目錄 `AGENTS.md` 與 `.agents/skills/` 由 Git 忽略，在本機產生。來源更新後，
+  重新執行上方指令。
 - 共用內容修改 `.rulesync/`；本專案專屬規範修改
   [`.rulesync.project/rules/overview.md`](.rulesync.project/rules/overview.md)，兩者均納入 Git。
 - `rulesync.jsonc` 的 `inputRoots` 依序讀取兩份來源；本專案的 `overview.md`
@@ -116,8 +125,6 @@ globs: ["**/*"]
 - Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
   讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
-- 根目錄 `AGENTS.md` 與 `.agents/skills/` 是產生副本，不直接修改。
-  `AGENTS.md` 納入 Git，規則來源變更時同步更新。
 - 修改後執行 `rulesync doctor`；`inputRoots` 用於 generate，
   專案來源還需以下列暫存產生流程驗證，不只依賴 doctor。
 
@@ -128,7 +135,7 @@ rulesync doctor
 task_output=$(mktemp -d)
 rulesync generate --targets codexcli --features rules --output-roots "$task_output" --dry-run
 rulesync generate --targets codexcli --features rules --output-roots "$task_output"
-# 檢查 "$task_output/AGENTS.md"，確認後同步根目錄產物
+# 檢查 "$task_output/AGENTS.md"，確認後更新本機產物
 rulesync generate --targets codexcli --features rules
 ```
 
