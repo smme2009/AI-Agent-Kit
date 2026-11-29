@@ -4,13 +4,6 @@
 
 ## [Unreleased]
 
-### Changed
-
-- 一般 PR 的 CHANGELOG 檢查集中於 `merge-pr`，在合併前依 PR 的最終差異與專案慣例執行。
-  若 PR 缺少必要條目，會先指出應補的內容，待更新納入 PR 後再合併。
-  正式版本與日期章節仍由 `release` 在準備發布 PR 時整理。
-  更新技能來源後，執行 `rulesync generate --targets codexcli --features skills` 重新產生。
-
 ## [0.2.0] - 2026-10-29
 
 ### Added
