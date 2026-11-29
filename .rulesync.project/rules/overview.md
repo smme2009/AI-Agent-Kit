@@ -9,27 +9,10 @@ globs: ["**/*"]
 
 # 專案用途
 
-AI-Agent-Config 使用 rulesync 維護供其他專案使用的共用 AI 設定。
-使用端取得 `.rulesync/` 來源後，再產生各 AI 工具的設定檔。
-
-本專案專屬規範維護於 `.rulesync.project/rules/overview.md`，並與共用規則合併產生
-根目錄 `AGENTS.md`。本專案專屬規範優先於共用預設；不要直接修改產物。
-要提供給其他專案的規範放在 `.rulesync/`。
-
-# 檔案結構
-
-- `.rulesync/rules/`：共用行為與開發規範。
-- `.rulesync.project/`：本專案專屬來源，納入 Git，不提供給使用端。
-  其中 `rules/overview.md` 在本專案產生時取代共用來源的同名檔案。
-- `AGENTS.md` 與 `.agents/skills/`：由 rulesync 在本機產生，初始化步驟見 `README.md`。
-- `.rulesync/skills/`：特定任務的操作流程。
-- `.rulesync/subagents/`：子代理的角色與指示。
-- `.rulesync/mcp.jsonc`：MCP 伺服器設定。
-- `.rulesync/hooks.jsonc`：事件觸發設定。
-- `.rulesync/permissions.jsonc`：工具權限設定。
-- `rulesync.jsonc`：產生設定時使用的目標工具、功能與輸出位置。
-  `codexcli` 位於 targets 最後，作為共用根目錄 `AGENTS.md` 的最終輸出工具。
-- `CHANGELOG.md`：記錄使用端可感知的變更與遷移方式。
+AI-Agent-Config 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給其他專案，
+`.rulesync.project/` 維護本專案規範。依 `rulesync.jsonc` 合併兩份來源時，
+本專案來源會取代共用來源的同名檔案。根目錄 `AGENTS.md` 與 `.agents/skills/`
+由來源在本機產生，初始化步驟見 `README.md`。
 
 # 修改原則
 
@@ -76,23 +59,13 @@ AI-Agent-Config 使用 rulesync 維護供其他專案使用的共用 AI 設定�
 ## 正式發布
 
 - `develop` 用於整合開發；`master` 的每次更新都須對應一個版本發布。
-- 版本規範採用 `.rulesync/skills/release/SKILL.md` 的預設，
-  初始版本與 `0.x` 升版方式由使用者確認。
-- 使用者要求發布且確認版本號與發布日期後，從 `develop` 建立
-  `release/<版本號>`，將待發布條目移至
-  `## [版本號] - YYYY-MM-DD`，最新版本放在上方，並保留空的 `Unreleased`。
-- 版本文件先隨發布 PR 合併至 `master`，再於該合併 commit 建立 tag 與
-  GitHub Release；兩者完成後才算發布成功，並透過 PR 將 `master` 同步回 `develop`。
-- 完整發布要求包含必要的提交、推送、PR 合併、tag、Release 與分支同步；
-  只要求整理 CHANGELOG 或準備發布時，不擴大為完整發布。
+- 依 `.rulesync/skills/release/SKILL.md` 的版本規範與流程操作。使用者要求發布並確認
+  版本號與發布日期後，從 `develop` 建立 `release/<版本號>`。
+- 版本章節採 `## [版本號] - YYYY-MM-DD`，最新版本放在上方。
+- 發布 PR 合併至 `master` 後，在該合併 commit 建立 tag 與 GitHub Release。
+  兩者完成即發布成功，接著透過 PR 將 `master` 同步回 `develop`。
 - 已發布紀錄只修正錯誤，不把後續變更補入舊版本。
 
-# Git 分支
+# 開發分支
 
-- 分支命名與 commit 格式採用共用 Git 規則的預設。
 - 開發起點依使用者指定；未指定時，使用 `develop`。
-- 除非使用者明確要求，先建立工作分支，不直接在 `develop` 或 `master` 開發。
-
-# 完成回報補充
-
-如需使用端更新來源或重新產生設定，明確列出操作方式。
