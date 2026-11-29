@@ -20,7 +20,7 @@
 | Skill | 用途 |
 | --- | --- |
 | `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
-| `merge-pr` | 檢查 PR 合併條件與待發布 CHANGELOG，並透過 GitHub CLI 合併。 |
+| `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 
 PR 的最新來源與目標確認、變更影響及合併前檢查放在對應 skills，
