@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `init-github-labels` skill，初始化五個通用 GitHub 標籤及繁體中文說明，
+  遷移同義標籤、清理未使用的標籤，並回報處理結果。
+
+### Changed
+
+- **BREAKING** `create-pr` 在有適用標籤且未指定時，會推薦儲存庫現有標籤並等待選擇。
+  需要連續執行的流程可預先指定標籤或要求略過。
+
 ## [0.4.0] - 2026-12-06
 
 ### Changed
