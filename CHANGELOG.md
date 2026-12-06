@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-06
+
 ### Added
 
 - 新增 `init-github-labels` skill，初始化五個通用 GitHub 標籤及繁體中文說明，
