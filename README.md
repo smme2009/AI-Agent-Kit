@@ -23,6 +23,7 @@
 | `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
+| `init-github-labels` | 初始化五個共用標籤、遷移同義標籤、清理未使用的標籤並回報結果。 |
 
 `create-pr` 確認分支方向並整理差異。`merge-pr` 在合併前檢查目標分支變動的影響，
 並在合併後安全對齊本機目標分支。`release` 等正式發布與專案要求的遠端回同步完成後，再對齊本機分支。
