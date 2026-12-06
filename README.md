@@ -25,7 +25,8 @@
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 
 `create-pr` 確認分支方向並整理差異。`merge-pr` 在合併前檢查目標分支變動的影響，
-並依授權處理需要更新來源分支的情況。一般 Git 行為原則由 `git` rule 提供。
+並依授權處理需要更新來源分支的情況。`merge-pr` 和 `release` 在各自流程完成後清理符合條件的本機與遠端來源分支。
+一般 Git 行為原則由 `git` rule 提供。
 
 上述 skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
