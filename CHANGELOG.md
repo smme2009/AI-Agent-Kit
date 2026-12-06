@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
 ### Changed
 
 - **BREAKING** 明確要求合併或完整發布時，`merge-pr` 與 `release` 會同步本機分支，
