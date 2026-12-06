@@ -20,7 +20,7 @@
 
 | Skill | 用途 |
 | --- | --- |
-| `create-pr` | 撰寫 PR 內容，並透過 GitHub CLI 建立 PR。 |
+| `create-pr` | 撰寫 PR 內容、推薦標籤，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 | `init-github-labels` | 初始化五個共用標籤、遷移同義標籤、清理未使用的標籤並回報結果。 |
