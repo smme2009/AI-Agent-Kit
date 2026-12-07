@@ -35,5 +35,4 @@ Type：
 - fix: 修正設定檔讀取錯誤
 - docs: 補充安裝方式
 
-不相容變更使用 `!` 標示，例如 `feat!: 調整設定格式`，
-並在內文以 `BREAKING CHANGE:` 說明影響與遷移方式。
+不相容變更在 commit 內文以 `BREAKING CHANGE:` 說明影響與遷移方式。
