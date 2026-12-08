@@ -11,7 +11,7 @@
 | --- | --- |
 | [overview](.rulesync/rules/overview.md) | 共用根規則。 |
 | [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
-| [git](.rulesync/rules/git.md) | 分支、遠端同步、合併與提交規範。 |
+| [git](.rulesync/rules/git.md) | 工作分支、Git 操作授權、合併方式與 CHANGELOG 更新時點。 |
 | [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
 技術棧、開發分支、Git 命名及提交訊息格式依各專案規範。分支合併一律保留 merge commit。
@@ -20,6 +20,8 @@
 
 | Skill | 用途 |
 | --- | --- |
+| `git-branch` | 準備工作分支、檢查遠端狀態，以及同步或合併本機分支。 |
+| `commit` | 檢查差異與暫存區，依目的分批提交並撰寫 commit 訊息。 |
 | `create-pr` | 撰寫 PR 內容、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
@@ -29,9 +31,8 @@
 並在合併後安全對齊本機目標分支。需要回同步時，`release` 只詢問一次負責人，兩個 PR 沿用同一人，
 等正式發布與遠端回同步完成後，再對齊本機分支。
 兩者都會清理符合條件的本機與遠端來源分支。
-一般 Git 行為原則由 `git` rule 提供。
 
-上述 skills 操作 GitHub 時，需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
+操作 GitHub 的 skills 需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
 
 ## 在其他專案使用
@@ -65,7 +66,8 @@ rulesync generate --targets codexcli --features skills
 
 ### 使用共用 rules
 
-只使用 skills 的專案不受影響。需要共用 rules 時，另行取得並預覽：
+要沿用共用分支與提交流程，請一併取得 `git-branch` 與 `commit` Skills。
+需要共用 rules 時，另行取得並預覽：
 
 ```sh
 rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features rules
@@ -103,8 +105,9 @@ globs: ["**/*"]
 - 提交前執行專案指定的測試與格式檢查。
 ```
 
-不同檔名的規則會一起產生；相同相對路徑則由後面的來源整份取代，
-例如 `.rulesync.project/rules/git.md` 會取代共用的 `rules/git.md`，不會逐條合併。
+不同檔名的規則會一起產生。相同相對路徑由後面的來源整份取代。
+例如 `.rulesync.project/rules/git.md` 會覆寫共用 Git 規則。
+專案自訂的提交格式可寫入專案規範，`commit` Skill 會優先採用。
 只想補充規範時使用不同檔名，並明確寫出專案的約定。
 
 設定後沿用前述 generate 指令，先 `--dry-run` 再產生。
