@@ -66,8 +66,7 @@ rulesync generate --targets codexcli --features skills
 
 ### 使用共用 rules
 
-使用共用 rules 的專案可一併取得 skills。`git-branch` 提供分支命名與同步步驟，
-`commit` 提供提交步驟與預設訊息格式。
+要沿用共用分支與提交流程，請一併取得 `git-branch` 與 `commit` Skills。
 需要共用 rules 時，另行取得並預覽：
 
 ```sh

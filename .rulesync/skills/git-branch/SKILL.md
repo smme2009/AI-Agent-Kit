@@ -16,7 +16,7 @@ targets: ["*"]
 - 除非使用者明確要求直接在整合或發布分支上工作，先建立或沿用對應的工作分支。
 - 分支名稱優先依專案規範。未指定時使用 `<type>/<簡短描述>`，依變更選擇
   `feat`、`fix`、`docs`、`refactor` 或 `chore`。描述使用小寫英文與連字號，例如 `docs/update-readme`。
-  分支前綴反映變更類型。準備發布分支時，遵循 [release Skill](../release/SKILL.md) 的命名規則。
+  準備發布分支時，遵循 [release Skill](../release/SKILL.md) 的命名規則。
 
 ## 檢查與同步分支
 
