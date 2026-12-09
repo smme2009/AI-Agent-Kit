@@ -23,7 +23,7 @@ AI-Agent-Config 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給�
 
 # 驗證方式
 
-- 修改設定後依 [README 的維護流程](README.md#維護本專案) 驗證。共用或本專案規則變更後，重新產生根目錄 `AGENTS.md`。
+- 修改設定後依 [maintain-rulesync skill](.rulesync.project/skills/maintain-rulesync/SKILL.md) 驗證。共用或本專案規則變更後，重新產生根目錄 `AGENTS.md`。
 - 格式驗證不應啟動 MCP 服務或執行 hooks；
   需要測試實際行為時，另行確認測試範圍。
 
