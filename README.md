@@ -10,9 +10,8 @@
 | Rule | 用途 |
 | --- | --- |
 | [overview](.rulesync/rules/overview.md) | 共用根規則。 |
-| [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
+| [general](.rulesync/rules/general.md) | 修改原則、驗證、文件維護與完成回報。 |
 | [git](.rulesync/rules/git.md) | 工作分支、Git 操作授權、合併方式與 CHANGELOG 更新時點。 |
-| [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
 技術棧、開發分支、Git 命名及提交訊息格式依各專案規範。分支合併一律保留 merge commit。
 
@@ -135,7 +134,7 @@ rulesync generate --targets codexcli --features rules,skills
 - 修改後執行 `rulesync doctor`；`inputRoots` 用於 generate，
   專案來源還需以下列暫存產生流程驗證，不只依賴 doctor。
 
-以下以 Codex rules 為例，先預覽，再於獨立暫存目錄產生與檢查：
+驗證時指定需要檢查的工具與功能。以下以 Codex rules 為例，先預覽，再於獨立暫存目錄產生與檢查：
 
 ```sh
 rulesync doctor

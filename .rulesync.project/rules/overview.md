@@ -23,14 +23,7 @@ AI-Agent-Config 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給�
 
 # 驗證方式
 
-- 修改設定後執行 `rulesync doctor`。
-- 需要驗證輸出時，先使用 `rulesync generate --dry-run`，
-  並指定要驗證的工具與功能。
-- 先在獨立暫存輸出目錄產生並檢查結果，再更新本機產物。
-- 共用或本專案規則變更後，以 `rulesync generate --targets codexcli --features rules`
-  讀取設定中的兩份來源，重新產生根目錄 `AGENTS.md`。
-- `inputRoots` 用於 generate；其他指令的來源範圍需另外確認，
-  不以 `rulesync doctor` 取代合併來源的產生驗證。
+- 修改設定後依 [README 的維護流程](README.md#維護本專案) 驗證。共用或本專案規則變更後，重新產生根目錄 `AGENTS.md`。
 - 格式驗證不應啟動 MCP 服務或執行 hooks；
   需要測試實際行為時，另行確認測試範圍。
 
@@ -44,10 +37,8 @@ AI-Agent-Config 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給�
 # 正式發布
 
 - `develop` 用於整合開發；`master` 的每次更新都須對應一個版本發布。
-- 依 `.rulesync/skills/release/SKILL.md` 的版本規範與流程操作。使用者要求發布並確認
-  版本號與發布日期後，從 `develop` 建立 `release/<版本號>`。
-- 發布 PR 合併至 `master` 後，在該合併 commit 建立 tag 與 GitHub Release。
-  兩者完成即發布成功，接著透過 PR 將 `master` 同步回 `develop`。
+- 使用者要求發布並確認版本號與發布日期後，依 [release skill](.rulesync/skills/release/SKILL.md) 從 `develop` 發布至 `master`。
+- 發布完成後，透過 PR 將 `master` 同步回 `develop`。
 
 # 開發分支
 
