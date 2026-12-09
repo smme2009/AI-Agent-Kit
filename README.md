@@ -10,9 +10,8 @@
 | Rule | 用途 |
 | --- | --- |
 | [overview](.rulesync/rules/overview.md) | 共用根規則。 |
-| [general](.rulesync/rules/general.md) | 修改原則、驗證與完成回報。 |
+| [general](.rulesync/rules/general.md) | 修改原則、驗證、文件維護與完成回報。 |
 | [git](.rulesync/rules/git.md) | 工作分支、Git 操作授權、合併方式與 CHANGELOG 更新時點。 |
-| [documentation](.rulesync/rules/documentation.md) | 文件同步與精簡撰寫原則。 |
 
 技術棧、開發分支、Git 命名及提交訊息格式依各專案規範。分支合併一律保留 merge commit。
 
@@ -127,26 +126,12 @@ rulesync generate --targets codexcli --features rules,skills
   重新執行上方指令。
 - 共用內容修改 `.rulesync/`；本專案專屬規範修改
   [`.rulesync.project/rules/overview.md`](.rulesync.project/rules/overview.md)，兩者均納入 Git。
+- 專案專屬 skills 維護於 `.rulesync.project/skills/`。修改設定後，依
+  [`maintain-rulesync` skill](.rulesync.project/skills/maintain-rulesync/SKILL.md) 驗證與更新本機產物。
 - `rulesync.jsonc` 的 `inputRoots` 依序讀取兩份來源；本專案的 `overview.md`
   取代共用來源的同名檔案，其餘共用規則一併產生。共用來源的原始檔案保持不變。
 - Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
   讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
-- 修改後執行 `rulesync doctor`；`inputRoots` 用於 generate，
-  專案來源還需以下列暫存產生流程驗證，不只依賴 doctor。
 
-以下以 Codex rules 為例，先預覽，再於獨立暫存目錄產生與檢查：
-
-```sh
-rulesync doctor
-task_output=$(mktemp -d)
-rulesync generate --targets codexcli --features rules --output-roots "$task_output" --dry-run
-rulesync generate --targets codexcli --features rules --output-roots "$task_output"
-# 檢查 "$task_output/AGENTS.md"，確認後更新本機產物
-rulesync generate --targets codexcli --features rules
-```
-
-上述指令會讀取設定中的兩份來源；驗證其他工具時替換 target。
-需要同步 Codex skills 時，使用前述 `--features skills` 指令。
-格式驗證不啟動 MCP 或執行 hooks，暫存產物不提交。
 使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。
