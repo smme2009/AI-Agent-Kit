@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `create-issue` skill，可從自由輸入整理 Issue、編輯完成條件並預覽，確認後透過 GitHub CLI 建立。
+- 新增 `interactive-form` skill，讓其他 skills 共用表單呈現、操作與回傳規則，並支援文字問答。
+
 ### Changed
 
 - **BREAKING** 完整發布需要回同步 PR 時，`release` 只詢問一次負責人，發布 PR 與回同步 PR 沿用同一個帳號。

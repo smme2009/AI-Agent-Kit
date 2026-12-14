@@ -21,6 +21,8 @@
 | --- | --- |
 | `git-branch` | 準備工作分支、檢查遠端狀態，以及同步或合併本機分支。 |
 | `commit` | 檢查差異與暫存區，依目的分批提交並撰寫 commit 訊息。 |
+| `create-issue` | 從自由輸入整理 Issue，編輯完成條件並預覽，確認後透過 GitHub CLI 建立。 |
+| `interactive-form` | 供其他 skills 共用的表單呈現、操作與回傳規則。 |
 | `create-pr` | 撰寫 PR 內容、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
@@ -33,6 +35,9 @@
 
 操作 GitHub 的 skills 需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
+
+呼叫 `create-issue` 即可開始撰寫。有安裝 `interactive-form` 時，會依目前環境的能力選擇表單呈現與回傳方式。
+只安裝 `create-issue` 也能用文字完成流程。預覽會顯示儲存庫、標題與完整內文，確認後才會建立 GitHub Issue。
 
 ## 在其他專案使用
 
@@ -59,6 +64,7 @@ rulesync generate --targets codexcli --features skills
 私有儲存庫需要具有讀取權限的 `GITHUB_TOKEN` 或 `GH_TOKEN` 環境變數。
 使用其他工具時，可將 `codexcli` 改為 `claudecode` 或 `opencode`。
 需要固定版本時，將 `--ref master` 改成已發布的版本 tag。
+若用 `--skills` 篩選，指定 `--skills create-issue,interactive-form` 可同時取得 Issue 流程及共用表單規則。
 
 更新時重新執行 fetch 與 generate 即可；fetch 預設覆寫同名來源，
 也會移除已取得 skill 目錄中遠端不存在的檔案，更新前請先檢查本地修改。
