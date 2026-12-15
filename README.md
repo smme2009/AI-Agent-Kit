@@ -21,7 +21,7 @@
 | --- | --- |
 | `git-branch` | 準備工作分支、檢查遠端狀態，以及同步或合併本機分支。 |
 | `commit` | 檢查差異與暫存區，依目的分批提交並撰寫 commit 訊息。 |
-| `create-issue` | 從自由輸入整理 Issue，編輯完成條件並預覽，確認後透過 GitHub CLI 建立。 |
+| `create-issue` | 從自由輸入或當前討論起草 Issue，逐步確認後透過 GitHub CLI 建立。 |
 | `interactive-form` | 供其他 skills 共用的表單呈現、操作與回傳規則。 |
 | `create-pr` | 撰寫 PR 內容、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
@@ -36,8 +36,9 @@
 操作 GitHub 的 skills 需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
 
-呼叫 `create-issue` 即可開始撰寫。有安裝 `interactive-form` 時，會依目前環境的能力選擇表單呈現與回傳方式。
-只安裝 `create-issue` 也能用文字完成流程。預覽會顯示儲存庫、標題與完整內文，確認後才會建立 GitHub Issue。
+呼叫 `create-issue` 可從自由描述開始，也可以說「用 `create-issue` 把剛剛討論的內容整理成 Issue」。
+前文資訊足夠時，會直接顯示預填的確認初稿表單，再依序確認完成條件與完整預覽。確認最新預覽後才會建立 GitHub Issue。
+有安裝 `interactive-form` 時，會依目前環境選擇表單呈現與回傳方式。只安裝 `create-issue` 也能用文字完成流程。
 
 ## 在其他專案使用
 
