@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
 ### Added
 
 - 新增 `create-issue` skill，可從自由描述或既有對話起草 Issue。前文充足時直接預填初稿，
