@@ -36,9 +36,8 @@
 操作 GitHub 的 skills 需要安裝 GitHub CLI（`gh`）並完成 `gh auth login`。
 `release` 優先遵循使用端版本規範，未定義時使用 `MAJOR.MINOR.PATCH` 與 `v` 前綴 tag。
 
-呼叫 `create-issue` 可從自由描述開始，也可以說「用 `create-issue` 把剛剛討論的內容整理成 Issue」。
-前文資訊足夠時，會直接顯示預填的確認初稿表單，再依序確認完成條件與完整預覽。確認最新預覽後才會建立 GitHub Issue。
-有安裝 `interactive-form` 時，會依目前環境選擇表單呈現與回傳方式。只安裝 `create-issue` 也能用文字完成流程。
+用 [`create-issue`](.rulesync/skills/create-issue/SKILL.md) 從自由描述開始，或請它整理剛討論的內容。前文足夠時，直接進入預填的初稿，再確認完成條件並查看完整預覽。看過最新預覽並確認建立後，才會送出 GitHub Issue。
+只安裝 `create-issue` 也能用文字完成流程。
 
 ## 在其他專案使用
 
