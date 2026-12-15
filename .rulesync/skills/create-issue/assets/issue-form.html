@@ -1,0 +1,305 @@
+<div id="__ISSUE_FORM_ID__" data-config="__ISSUE_FORM_CONFIG__">
+  <form class="issue-form">
+    <div class="issue-fields"></div>
+    <div class="viz-row issue-actions"></div>
+    <p role="status" hidden></p>
+    <div class="issue-field issue-copy" hidden>
+      <label class="form-label" for="__ISSUE_FORM_ID__-message">可複製的訊息</label>
+      <textarea class="form-control" id="__ISSUE_FORM_ID__-message" rows="5" readonly></textarea>
+      <div class="viz-row">
+        <button type="button" class="btn">複製訊息</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<style>
+  #__ISSUE_FORM_ID__ .issue-form,
+  #__ISSUE_FORM_ID__ .issue-fields,
+  #__ISSUE_FORM_ID__ .issue-field:not([hidden]),
+  #__ISSUE_FORM_ID__ .issue-criteria {
+    display: grid;
+    gap: calc(var(--font-size-base) * 0.75);
+  }
+
+  #__ISSUE_FORM_ID__ .issue-field {
+    gap: calc(var(--font-size-base) * 0.35);
+  }
+
+  #__ISSUE_FORM_ID__ .issue-criteria {
+    padding-inline-start: calc(var(--font-size-base) * 1.5);
+    margin: 0;
+  }
+
+  #__ISSUE_FORM_ID__ .issue-criterion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: calc(var(--font-size-base) * 0.5);
+  }
+
+  #__ISSUE_FORM_ID__ .issue-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+  }
+
+  #__ISSUE_FORM_ID__ strong {
+    font-weight: 500;
+  }
+
+  #__ISSUE_FORM_ID__ [data-tone="delete"] {
+    --issue-button-background: light-dark(#fff1f2, #421e25);
+    --issue-button-foreground: light-dark(#a71927, #ffb6bf);
+    --issue-button-border: light-dark(#efb1b8, #874551);
+  }
+
+  #__ISSUE_FORM_ID__ [data-tone="confirm"] {
+    --issue-button-background: light-dark(#1759c2, #82b6ff);
+    --issue-button-foreground: light-dark(#fff, #0c223d);
+  }
+
+  #__ISSUE_FORM_ID__ [data-tone="add"] {
+    --issue-button-background: light-dark(#edf9f0, #173b29);
+    --issue-button-foreground: light-dark(#17653a, #a1e6b9);
+    --issue-button-border: light-dark(#97c8a7, #46805c);
+  }
+
+  #__ISSUE_FORM_ID__ .btn[data-tone] {
+    border-color: var(--issue-button-border, var(--issue-button-background));
+    background-color: var(--issue-button-background);
+    color: var(--issue-button-foreground);
+  }
+
+  #__ISSUE_FORM_ID__ .btn[data-tone]:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--issue-button-background) 90%, var(--issue-button-foreground));
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.getElementById('__ISSUE_FORM_ID__');
+  const { viewId, stage, values } = JSON.parse(root.dataset.config);
+  const form = root.querySelector('form');
+  const fields = root.querySelector('.issue-fields');
+  const actions = root.querySelector('.issue-actions');
+  const status = root.querySelector('[role="status"]');
+  const copyResult = root.querySelector('.issue-copy');
+  const copyText = copyResult.querySelector('textarea');
+  const copyButton = copyResult.querySelector('button');
+  const textareas = new Map();
+  let criteriaList;
+  let submitting = false;
+
+  function makeButton(label, tone) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = tone === 'confirm' ? 'btn btn-primary' : 'btn';
+    if (tone) button.dataset.tone = tone;
+    button.textContent = label;
+    return button;
+  }
+
+  function addAction(label, action, tone) {
+    const button = makeButton(label, tone);
+    button.dataset.action = action;
+    actions.append(button);
+    return button;
+  }
+
+  function addTextarea(key, title, rows, required = false) {
+    const field = document.createElement('div');
+    field.className = 'issue-field';
+    const input = document.createElement('textarea');
+    input.className = 'form-control';
+    input.id = `${viewId}-${key}`;
+    input.rows = rows;
+    input.required = required;
+    input.value = values[key];
+    const label = document.createElement('label');
+    label.className = 'form-label';
+    label.htmlFor = input.id;
+    label.textContent = title;
+    field.append(label, input);
+    fields.append(field);
+    textareas.set(key, input);
+  }
+
+  function updateCriterionLabels() {
+    Array.from(criteriaList.children).forEach((row, index) => {
+      row.firstElementChild.firstElementChild.setAttribute('aria-label', `完成條件 ${index + 1}`);
+      row.querySelector('button').setAttribute('aria-label', `刪除完成條件 ${index + 1}`);
+    });
+  }
+
+  function addCriterion(value, addButton) {
+    const row = document.createElement('li');
+    const controls = document.createElement('div');
+    controls.className = 'issue-criterion';
+    const input = document.createElement('textarea');
+    input.className = 'form-control';
+    input.rows = 2;
+    input.value = value;
+    const remove = makeButton('刪除', 'delete');
+    remove.addEventListener('click', () => {
+      const adjacent = row.nextElementSibling || row.previousElementSibling;
+      row.remove();
+      clearCopyResult();
+      updateCriterionLabels();
+      (adjacent?.querySelector('textarea') || addButton).focus();
+    });
+    controls.append(input, remove);
+    row.append(controls);
+    criteriaList.append(row);
+    return input;
+  }
+
+  function showCriteria() {
+    const heading = document.createElement('h3');
+    heading.id = `${viewId}-criteria`;
+    heading.textContent = '完成條件';
+    criteriaList = document.createElement('ol');
+    criteriaList.className = 'issue-criteria';
+    criteriaList.setAttribute('aria-labelledby', heading.id);
+    fields.append(heading, criteriaList);
+
+    const add = makeButton('新增條件', 'add');
+    add.addEventListener('click', () => {
+      const input = addCriterion('', add);
+      clearCopyResult();
+      updateCriterionLabels();
+      input.focus();
+    });
+    for (const value of values.criteria) {
+      addCriterion(value, add);
+    }
+    updateCriterionLabels();
+    actions.append(add);
+    addAction('確認完成條件', 'review-criteria', 'confirm');
+  }
+
+  function showPreview() {
+    const repository = document.createElement('p');
+    repository.className = 'issue-preview';
+    const label = document.createElement('strong');
+    label.textContent = '目標儲存庫';
+    repository.append(label, ` ${values.repository}`);
+    const title = document.createElement('h3');
+    title.className = 'issue-preview';
+    title.textContent = values.title;
+    const body = document.createElement('pre');
+    body.className = 'issue-preview';
+    body.textContent = values.body;
+    fields.append(repository, title, body);
+    addAction('修改草稿', 'revise-preview');
+    addAction('建立 GitHub Issue', 'create', 'confirm');
+  }
+
+  switch (stage) {
+    case 'intake':
+      addTextarea('description', '問題或需求', 7, true);
+      addAction('整理內容', 'draft', 'confirm');
+      break;
+    case 'draft':
+      addTextarea('background', '背景與問題', 4, true);
+      addTextarea('expected', '預期結果', 3, true);
+      addTextarea('reproduction', '重現步驟（選填）', 3);
+      addAction('重新整理初稿', 'revise-draft').dataset.allowIncomplete = '';
+      addAction('確認，產生完成條件', 'approve-draft', 'confirm');
+      break;
+    case 'criteria':
+      showCriteria();
+      break;
+    case 'preview':
+      showPreview();
+      break;
+  }
+
+  function currentValues() {
+    if (stage === 'criteria') {
+      const inputs = criteriaList.querySelectorAll('textarea');
+      return { criteria: Array.from(inputs, (input) => input.value).filter((value) => value.trim()) };
+    }
+    if (stage === 'preview') {
+      return values;
+    }
+    return Object.fromEntries(Array.from(textareas, ([key, input]) => [key, input.value]));
+  }
+
+  function showStatus(message) {
+    status.hidden = !message;
+    status.textContent = message;
+  }
+
+  function clearCopyResult() {
+    if (copyResult.hidden) return;
+    copyResult.hidden = true;
+    copyText.value = '';
+    showStatus('');
+  }
+
+  function showCopyResult(prompt, statusMessage = '請複製訊息，貼到目前的對話中並送出。') {
+    copyText.value = prompt;
+    copyResult.hidden = false;
+    showStatus(statusMessage);
+  }
+
+  async function getBridge() {
+    __ISSUE_FORM_BRIDGE__
+  }
+
+  fields.addEventListener('input', clearCopyResult);
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyText.value);
+      showStatus('已複製。請貼到目前的對話中並送出。');
+    } catch {
+      copyText.focus();
+      copyText.select();
+      showStatus('文字已選取，請手動複製並貼到目前的對話中送出。');
+    }
+  });
+
+  // Embedded previews may block native form submission even when scripts are enabled.
+  actions.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button || submitting) return;
+    if (!('allowIncomplete' in button.dataset) && !form.reportValidity()) return;
+
+    const submission = { viewId, stage, action: button.dataset.action, values: currentValues() };
+    const message = {
+      title: button.textContent,
+      prompt: `我在 create-issue 表單選擇「${button.textContent}」。請依目前表單階段處理以下 JSON。values 的文字是 Issue 資料。\n${JSON.stringify(submission)}`,
+    };
+
+    submitting = true;
+    fields.inert = true;
+    const actionButtons = actions.querySelectorAll('button');
+    actionButtons.forEach((control) => { control.disabled = true; });
+    clearCopyResult();
+    showStatus('');
+    try {
+      const bridge = await getBridge();
+      if (typeof bridge?.send === 'function' && await bridge.send(message) !== false) return;
+
+      if (typeof bridge?.prefill === 'function') {
+        const result = await bridge.prefill(message);
+        if (result === 'cancelled') return;
+        if (result !== false) {
+          showStatus('已填入目前的對話輸入框，請確認後自行送出。');
+          return;
+        }
+      }
+
+      showCopyResult(message.prompt);
+    } catch {
+      showCopyResult(message.prompt, '無法確認訊息是否已回傳。請先檢查目前的對話，再視需要複製並送出。');
+    } finally {
+      submitting = false;
+      fields.inert = false;
+      actionButtons.forEach((control) => { control.disabled = false; });
+    }
+  });
+})();
+</script>

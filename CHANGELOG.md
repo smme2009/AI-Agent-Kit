@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
+### Added
+
+- 新增 `create-issue` skill，可從自由描述或既有對話起草 Issue。前文充足時直接預填初稿，
+  經確認完成條件與完整預覽後，以 GitHub CLI 建立。
+- 新增 `interactive-form` skill，讓其他 skills 共用表單呈現、操作與回傳規則，並支援文字問答。
+
+### Changed
+
+- **BREAKING** 完整發布需要回同步 PR 時，`release` 只詢問一次負責人，發布 PR 與回同步 PR 沿用同一個帳號。
+  需要連續執行的發布流程，請預先指定能在兩個 PR 被指派的共同負責人。
+- **BREAKING** 分支命名、同步步驟與提交格式移至 `git-branch` 和 `commit` skills，縮短產生的共用規則。
+  若原本只同步 rules，請一併取得這兩個 skills，以沿用共用流程與格式。
+- 不相容變更的 commit 標題使用一般格式，影響與遷移方式以內文的 `BREAKING CHANGE:` 說明。
+- 文件維護規則併入 `general.md`，共用規則來源從 4 份減為 3 份。
+
 ## [0.5.0] - 2026-12-06
 
 ### Added
