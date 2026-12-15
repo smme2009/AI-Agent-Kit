@@ -6,7 +6,8 @@
 
 ### Added
 
-- 新增 `create-issue` skill，可從自由輸入整理 Issue、編輯完成條件並預覽，確認後透過 GitHub CLI 建立。
+- 新增 `create-issue` skill，可從自由描述或既有對話起草 Issue。前文充足時直接預填初稿，
+  經確認完成條件與完整預覽後，以 GitHub CLI 建立。
 - 新增 `interactive-form` skill，讓其他 skills 共用表單呈現、操作與回傳規則，並支援文字問答。
 
 ### Changed
