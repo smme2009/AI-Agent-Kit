@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-16
+
 ### Changed
 
 - 儲存庫更名為 AI Agent Kit。使用端下次執行 `rulesync fetch` 更新共用 rules 或 skills 時，
