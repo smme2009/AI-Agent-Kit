@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 儲存庫更名為 AI Agent Kit。使用端下次執行 `rulesync fetch` 更新共用 rules 或 skills 時，
+  可將來源改為 `smme2009/AI-Agent-Kit`。
+
 ## [0.6.0] - 2026-12-15
 
 ### Added
