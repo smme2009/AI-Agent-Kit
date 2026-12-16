@@ -1,4 +1,4 @@
-# AI-Agent-Config
+# AI Agent Kit
 
 使用 [rulesync](https://github.com/dyoshikawa/rulesync) 維護共用 AI 設定，
 供其他專案取得 `.rulesync/` 來源後，產生各 AI 工具的設定檔。
@@ -54,7 +54,7 @@ npm install -g rulesync
 rulesync init
 
 # 從 master 取得共用 skills
-rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features skills
+rulesync fetch smme2009/AI-Agent-Kit --ref master --path .rulesync --features skills
 
 # 預覽後產生 Codex 使用的 skills
 rulesync generate --targets codexcli --features skills --dry-run
@@ -75,7 +75,7 @@ rulesync generate --targets codexcli --features skills
 需要共用 rules 時，另行取得並預覽：
 
 ```sh
-rulesync fetch smme2009/AI-Agent-Config --ref master --path .rulesync --features rules
+rulesync fetch smme2009/AI-Agent-Kit --ref master --path .rulesync --features rules
 rulesync generate --targets codexcli --features rules --dry-run
 ```
 

@@ -1,7 +1,7 @@
 ---
 root: true
 targets: ["*"]
-description: "AI-Agent-Config 專案用途與維護規範"
+description: "AI Agent Kit 專案用途與維護規範"
 globs: ["**/*"]
 ---
 
@@ -9,7 +9,7 @@ globs: ["**/*"]
 
 # 專案用途
 
-AI-Agent-Config 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給其他專案，
+AI Agent Kit 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給其他專案，
 `.rulesync.project/` 維護本專案規範。依 `rulesync.jsonc` 合併兩份來源時，
 本專案來源會取代共用來源的同名檔案。根目錄 `AGENTS.md` 與 `.agents/skills/`
 由來源在本機產生，初始化步驟見 `README.md`。

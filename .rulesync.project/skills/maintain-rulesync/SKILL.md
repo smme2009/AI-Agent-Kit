@@ -1,7 +1,7 @@
 ---
 name: maintain-rulesync
 description: >-
-  維護 AI-Agent-Config 的 Rulesync 來源。適用於修改共用或專案專屬的規則、
+  維護 AI Agent Kit 的 Rulesync 來源。適用於修改共用或專案專屬的規則、
   skills 或其他 Rulesync 設定，以及驗證並重新產生工具設定。
 targets: ["*"]
 ---
