@@ -1,8 +1,7 @@
 ---
 name: rulesync
 description: >-
-  Generates and syncs AI rule configuration files (.cursorrules, CLAUDE.md,
-  copilot-instructions.md) across 20+ coding tools from a single source.
+  Generates and syncs configuration files for AI coding tools from a single source.
   Use when syncing AI rules, running rulesync commands, importing or
   generating rule files, or managing shared AI coding configurations.
 targets: ["*"]
@@ -10,9 +9,11 @@ targets: ["*"]
 
 # Rulesync
 
-Rulesync generates and synchronizes AI rule configuration files across 20+ coding tools (Claude Code, Cursor, Copilot, Cline, Gemini CLI, and more) from a single set of unified rule files in `.rulesync/`.
+Rulesync generates and synchronizes configuration files for AI coding tools from a single set of source files in `.rulesync/`.
 
 ## Quick Start
+
+After installing Rulesync, use `rulesync docs reference/supported-tools` to find the target ID for the tool you want to import from.
 
 ```bash
 # Install
@@ -21,10 +22,9 @@ npm install -g rulesync
 # New project: initialize config, rules, and directory structure
 rulesync init
 
-# Import existing AI tool configs into unified format
-rulesync import --targets claudecode    # From CLAUDE.md
-rulesync import --targets cursor        # From .cursorrules
-rulesync import --targets copilot       # From .github/copilot-instructions.md
+# Import existing configuration for the selected tool
+target='your-tool-id'
+rulesync import --targets "$target"
 
 # Generate tool-specific configs from unified rules
 rulesync generate --targets "*" --features "*"
@@ -34,7 +34,7 @@ rulesync generate --targets "*" --features "*"
 
 1. **Init** - `rulesync init` creates `rulesync.jsonc` config and `.rulesync/` directory with sample rules
 2. **Write rules** - Add shared AI rules in `.rulesync/rules/`, MCP configs in `.rulesync/mcp/`, commands in `.rulesync/commands/`
-3. **Generate** - `rulesync generate` produces tool-specific files (CLAUDE.md, .cursorrules, .github/copilot-instructions.md, etc.)
+3. **Generate** - `rulesync generate` produces the configuration files expected by each selected target.
 4. **Verify** - `rulesync generate --dry-run` previews changes; `--check` validates files are up to date (useful in CI)
 
 ## Key Commands

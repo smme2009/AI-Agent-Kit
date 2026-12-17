@@ -1,0 +1,7 @@
+{
+  "name": "ai-agent-kit",
+  "private": true,
+  "devDependencies": {
+    "rulesync": "50.x"
+  }
+}
