@@ -128,11 +128,8 @@ globs: ["**/*"]
 | --- | --- | --- | --- |
 | Codex | `codexcli` | `AGENTS.md` | `.agents/skills/` |
 | Claude Code | `claudecode` | `CLAUDE.md` | `.claude/skills/` |
-| OpenCode | `opencode` | `AGENTS.md` | `.opencode/skills/` |
 
 其他目標可執行 `rulesync docs reference/supported-tools` 查詢。
-本專案同時產生 Codex 與 OpenCode 的規則時，兩者會寫入相同的 `AGENTS.md`。`rulesync.jsonc` 將 `codexcli`
-放在最後，讓完整產生與 `--check` 以包含共用規則的根規則檔為準。
 
 ## 維護本專案
 
