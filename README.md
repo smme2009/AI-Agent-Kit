@@ -41,10 +41,10 @@
 
 ## 在其他專案使用
 
-先安裝 rulesync（以下方式需要 Node.js 與 npm）：
+建議使用 Node.js 26 與 npm，並安裝 Rulesync 50.x。
 
 ```sh
-npm install -g rulesync
+npm install -g 'rulesync@50.x'
 ```
 
 在使用端專案根目錄執行，以下以 Codex 的 skills 為例：
@@ -122,11 +122,15 @@ globs: ["**/*"]
 
 ## 維護本專案
 
-新 clone 或 worktree 在首次開啟 Codex 前，先在專案根目錄產生規則與技能：
+建議使用與 CI 相同的 Node.js 26。新的 clone 或 worktree 在首次開啟 Codex 前，
+先在專案根目錄安裝依賴並產生規則與技能。
 
 ```sh
-rulesync generate --targets codexcli --features rules,skills
+npm ci
+npm exec -- rulesync generate --targets codexcli --features rules,skills
 ```
+
+專案依賴限定 Rulesync 50.x，`npm ci` 會安裝 `package-lock.json` 記錄的版本。
 
 - 根目錄 `AGENTS.md` 與 `.agents/skills/` 由 Git 忽略，在本機產生。來源更新後，
   重新執行上方指令。
@@ -139,5 +143,8 @@ rulesync generate --targets codexcli --features rules,skills
 - Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
   讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
+
+推送至 `master` 時，GitHub Actions 的「自動化流程」會從鎖檔安裝依賴，
+再執行 `npm exec -- rulesync doctor`。
 
 使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。

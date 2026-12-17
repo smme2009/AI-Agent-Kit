@@ -36,3 +36,5 @@ rulesync.local.jsonc
 **/.opencode/plugins/rulesync-hooks.js
 !.rulesync/.aiignore
 # End of Rulesync
+
+/node_modules/
