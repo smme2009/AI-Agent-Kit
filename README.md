@@ -47,22 +47,23 @@
 npm install -g 'rulesync@50.x'
 ```
 
-在使用端專案根目錄執行，以下以 Codex 的 skills 為例：
+在使用端專案根目錄執行。依[工具對照](#工具對照)將 `target` 設成所用工具的目標 ID。
 
 ```sh
+target='請填入目標 ID'
+
 # 首次使用且尚未初始化時執行
 rulesync init
 
 # 從 master 取得共用 skills
 rulesync fetch smme2009/AI-Agent-Kit --ref master --path .rulesync --features skills
 
-# 預覽後產生 Codex 使用的 skills
-rulesync generate --targets codexcli --features skills --dry-run
-rulesync generate --targets codexcli --features skills
+# 預覽後產生所選工具的 skills
+rulesync generate --targets "$target" --features skills --dry-run
+rulesync generate --targets "$target" --features skills
 ```
 
 私有儲存庫需要具有讀取權限的 `GITHUB_TOKEN` 或 `GH_TOKEN` 環境變數。
-使用其他工具時，可將 `codexcli` 改為 `claudecode` 或 `opencode`。
 需要固定版本時，將 `--ref master` 改成已發布的版本 tag。
 若用 `--skills` 篩選，指定 `--skills create-issue,interactive-form` 可同時取得 Issue 流程及共用表單規則。
 
@@ -72,18 +73,19 @@ rulesync generate --targets codexcli --features skills
 ### 使用共用 rules
 
 要沿用共用分支與提交流程，請一併取得 `git-branch` 與 `commit` Skills。
-需要共用 rules 時，另行取得並預覽：
+取得與預覽共用規則時，將 `target` 設成所用工具的目標 ID。
 
 ```sh
+target='請填入目標 ID'
 rulesync fetch smme2009/AI-Agent-Kit --ref master --path .rulesync --features rules
-rulesync generate --targets codexcli --features rules --dry-run
+rulesync generate --targets "$target" --features rules --dry-run
 ```
 
 fetch 會取得 `.rulesync/rules/` 內的規則，使用前請檢查來源並保留適用內容。
-產生 rules 會更新工具的根規則檔（例如 Codex 的 `AGENTS.md`）；
-若已有手動維護的內容，先整合至使用端的 rulesync 來源，並檢查預覽結果。
-確認後執行 `rulesync generate --targets codexcli --features rules`。
-其他工具請替換 target；更新時同樣重新 fetch、預覽並產生。
+產生 rules 會更新所選工具的根規則檔。若已有手動維護的內容，先整合至使用端的 Rulesync 來源，
+並檢查預覽結果。
+確認後執行 `rulesync generate --targets "$target" --features rules`。
+更新時同樣重新 fetch、預覽並產生。
 
 ### 自訂專案規則
 
@@ -117,31 +119,38 @@ globs: ["**/*"]
 
 設定後沿用前述 generate 指令，先 `--dry-run` 再產生。
 更新共用來源仍 fetch 至 `.rulesync/`，專案自訂內容維護於 `.rulesync.project/`，
-不直接修改產生的 `AGENTS.md` 等檔案。
+工具設定檔由 Rulesync 依來源重新產生。
 多來源產生方式見 [rulesync 官方文件](https://rulesync.dyoshikawa.com/guide/separate-input-root)。
+
+### 工具對照
+
+| 工具 | 目標 ID | 根規則檔 | Skills 目錄 |
+| --- | --- | --- | --- |
+| Codex | `codexcli` | `AGENTS.md` | `.agents/skills/` |
+| Claude Code | `claudecode` | `CLAUDE.md` | `.claude/skills/` |
+
+其他目標可執行 `rulesync docs reference/supported-tools` 查詢。
 
 ## 維護本專案
 
-建議使用與 CI 相同的 Node.js 26。新的 clone 或 worktree 在首次開啟 Codex 前，
-先在專案根目錄安裝依賴並產生規則與技能。
+建議使用與 CI 相同的 Node.js 26。新的 clone 或 worktree 先在專案根目錄安裝依賴，
+再依[工具對照](#工具對照)選擇目標並產生規則與 skills。
 
 ```sh
 npm ci
-npm exec -- rulesync generate --targets codexcli --features rules,skills
+target='請填入目標 ID'
+npm exec -- rulesync generate --targets "$target" --features rules,skills
 ```
 
 專案依賴限定 Rulesync 50.x，`npm ci` 會安裝 `package-lock.json` 記錄的版本。
 
-- 根目錄 `AGENTS.md` 與 `.agents/skills/` 由 Git 忽略，在本機產生。來源更新後，
-  重新執行上方指令。
+- 根規則檔與 skills 由來源在本機產生。來源更新後，重新執行上方的產生指令。
 - 共用內容修改 `.rulesync/`；本專案專屬規範修改
   [`.rulesync.project/rules/overview.md`](.rulesync.project/rules/overview.md)，兩者均納入 Git。
 - 專案專屬 skills 維護於 `.rulesync.project/skills/`。修改設定後，依
   [`maintain-rulesync` skill](.rulesync.project/skills/maintain-rulesync/SKILL.md) 驗證與更新本機產物。
 - `rulesync.jsonc` 的 `inputRoots` 依序讀取兩份來源；本專案的 `overview.md`
   取代共用來源的同名檔案，其餘共用規則一併產生。共用來源的原始檔案保持不變。
-- Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
-  讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
 
 推送至 `master` 時，GitHub Actions 的「自動化流程」會從鎖檔安裝依賴，
