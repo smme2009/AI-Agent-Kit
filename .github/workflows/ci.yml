@@ -1,0 +1,30 @@
+name: 自動化流程
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 驗證
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 取出專案原始檔
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 設定 Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: 安裝專案依賴
+        run: npm ci
+
+      - name: 檢查 Rulesync 設定
+        run: npm exec -- rulesync doctor

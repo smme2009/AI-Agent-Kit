@@ -122,7 +122,7 @@ globs: ["**/*"]
 
 ## 維護本專案
 
-建議使用 Node.js 26。新的 clone 或 worktree 在首次開啟 Codex 前，
+建議使用與 CI 相同的 Node.js 26。新的 clone 或 worktree 在首次開啟 Codex 前，
 先在專案根目錄安裝依賴並產生規則與技能。
 
 ```sh
@@ -143,5 +143,8 @@ npm exec -- rulesync generate --targets codexcli --features rules,skills
 - Codex 與 OpenCode 共用根目錄 `AGENTS.md`；設定將 `codexcli` 放在 targets 最後，
   讓完整產生與 `--check` 均以包含所有共用規則的 Codex 輸出為準。
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
+
+推送至 `master` 時，GitHub Actions 的「自動化流程」會從鎖檔安裝依賴，
+再執行 `npm exec -- rulesync doctor`。
 
 使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。
