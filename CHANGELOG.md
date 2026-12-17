@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 本專案用 npm 鎖檔固定 Rulesync 50.x 的實際版本，維護時先執行 `npm ci`。
+  其他專案可用 `npm install -g 'rulesync@50.x'` 將 Rulesync 維持在 50 系列。
+
 ## [0.6.1] - 2026-12-16
 
 ### Changed
