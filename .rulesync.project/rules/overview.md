@@ -11,8 +11,8 @@ globs: ["**/*"]
 
 AI Agent Kit 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給其他專案，
 `.rulesync.project/` 維護本專案規範。依 `rulesync.jsonc` 合併兩份來源時，
-本專案來源會取代共用來源的同名檔案。根目錄 `AGENTS.md` 與 `.agents/skills/`
-由來源在本機產生，初始化步驟見 `README.md`。
+本專案來源會取代共用來源的同名檔案。各工具的根規則檔與 skills 目錄由來源在本機產生，
+初始化步驟見 `README.md`。
 
 # 修改原則
 
@@ -23,7 +23,7 @@ AI Agent Kit 使用 rulesync 維護共用 AI 設定。`.rulesync/` 提供給其�
 
 # 驗證方式
 
-- 修改設定後依 [maintain-rulesync skill](.rulesync.project/skills/maintain-rulesync/SKILL.md) 驗證。共用或本專案規則變更後，重新產生根目錄 `AGENTS.md`。
+- 修改設定後依 [maintain-rulesync skill](.rulesync.project/skills/maintain-rulesync/SKILL.md) 驗證。共用或本專案規則變更後，重新產生所選工具的根規則檔。
 - 格式驗證不應啟動 MCP 服務或執行 hooks；
   需要測試實際行為時，另行確認測試範圍。
 
