@@ -2,7 +2,7 @@ name: 自動化流程
 
 on:
   push:
-    branches: [master]
+    branches: [develop, master]
 
 permissions:
   contents: read
@@ -21,10 +21,102 @@ jobs:
       - name: 設定 Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '26'
+          node-version: "26"
 
       - name: 安裝專案依賴
         run: npm ci
 
       - name: 檢查 Rulesync 設定
         run: npm exec -- rulesync doctor
+
+  notify:
+    name: 發送 Discord 通知
+    needs: validate
+    if: ${{ always() && (needs.validate.result == 'success' || needs.validate.result == 'failure') }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 發送 Discord Webhook
+        shell: bash
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          VALIDATION_RESULT: ${{ needs.validate.result }}
+        run: |
+          # Secret 未設定時立即終止並顯示提示。
+          if [[ -z "$DISCORD_WEBHOOK_URL" ]]; then
+            echo '請設定 DISCORD_WEBHOOK_URL Secret' >&2
+            exit 1
+          fi
+
+          # 依驗證結果設定狀態文字與 Embed 左側邊框顏色，將十六進位色碼轉為整數。
+          if [[ "$VALIDATION_RESULT" == 'success' ]]; then
+            status='成功 ✅'
+            color=$((0x57F287))
+          else
+            status='失敗 ❌'
+            color=$((0xED4245))
+          fi
+
+          # PR 優先使用來源分支，其餘事件使用觸發的分支或 Tag。
+          source="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-未提供}}"
+
+          # 取得本次執行的觸發者，支援重新執行流程的使用者。
+          actor="${GITHUB_TRIGGERING_ACTOR:-${GITHUB_ACTOR:-未提供}}"
+
+          # 使用 GitHub Actions 內建變數組合執行紀錄網址。
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          # 取得 UTC 時間，供 Discord Embed 顯示通知時間。
+          timestamp="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+
+          # 建立 Discord Embed JSON，並停用自動提及。
+          # -n 不讀取輸入，直接產生 JSON。
+          # --arg status 傳入執行狀態字串。
+          # --argjson color 傳入 Embed 顏色整數。
+          # --arg project 傳入包含擁有者的儲存庫名稱字串。
+          # --arg source 傳入分支或 Tag 名稱字串。
+          # --arg actor 傳入本次觸發者帳號字串。
+          # --arg run_url 傳入執行紀錄網址字串。
+          # --arg timestamp 傳入 ISO 8601 格式的 UTC 時間字串。
+          jq -n \
+            --arg status "$status" \
+            --argjson color "$color" \
+            --arg project "$GITHUB_REPOSITORY" \
+            --arg source "$source" \
+            --arg actor "$actor" \
+            --arg run_url "$run_url" \
+            --arg timestamp "$timestamp" \
+            '{
+              embeds: [
+                {
+                  color: $color,
+                  description: ([
+                    "**執行狀態**　\($status)",
+                    "",
+                    "**專案**　\($project)",
+                    "**來源**　\($source)",
+                    "**觸發者**　\($actor)",
+                    "**執行紀錄**　[查看 GitHub Actions](\($run_url))"
+                  ] | join("\n")),
+                  timestamp: $timestamp
+                }
+              ],
+              allowed_mentions: {
+                parse: []
+              }
+            }' |
+            # --fail-with-body 遇到 HTTP 錯誤時回傳失敗並保留回應內容。
+            # --silent 隱藏傳輸進度。
+            # --show-error 保留錯誤訊息。
+            # --max-time 30 將請求時間限制為 30 秒。
+            # --header 指定 Content-Type 為 application/json。
+            # --data-binary @- 從標準輸入讀取 jq 產生的 JSON。
+            # "$DISCORD_WEBHOOK_URL" 指定 Discord Webhook 目標網址。
+            curl \
+              --fail-with-body \
+              --silent \
+              --show-error \
+              --max-time 30 \
+              --header 'Content-Type: application/json' \
+              --data-binary @- \
+              "$DISCORD_WEBHOOK_URL"
