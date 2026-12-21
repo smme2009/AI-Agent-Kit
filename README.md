@@ -154,6 +154,8 @@ npm exec -- rulesync generate --targets "$target" --features rules,skills
 - 使用端依 `--path .rulesync` 取得共用內容，不會取得 `.rulesync.project/`。
 
 推送至 `master` 時，GitHub Actions 的「自動化流程」會從鎖檔安裝依賴，
-再執行 `npm exec -- rulesync doctor`。
+再執行 `npm exec -- rulesync doctor`，並透過 Discord Webhook 發送執行成功或失敗的 Embed 通知。
+請在 GitHub 儲存庫的 Settings → Secrets and variables → Actions 新增
+`DISCORD_WEBHOOK_URL` Secret，填入 Discord 頻道的 Webhook URL。
 
 使用端相關變更見 [CHANGELOG.md](CHANGELOG.md)。
