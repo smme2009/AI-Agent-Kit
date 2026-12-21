@@ -2,7 +2,7 @@ name: 自動化流程
 
 on:
   push:
-    branches: [master]
+    branches: [develop, master]
 
 permissions:
   contents: read
