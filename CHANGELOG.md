@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-22
+
+### Added
+
+- 本專案推送至 `develop` 或 `master` 時執行 Rulesync 驗證，並透過 Discord Webhook 發送執行結果、
+  來源、觸發者、執行紀錄與時間等通知資訊。維護此流程須設定 `DISCORD_WEBHOOK_URL` Repository Secret，
+  設定方式見 README。
+
 ## [0.6.2] - 2026-12-17
 
 ### Changed
