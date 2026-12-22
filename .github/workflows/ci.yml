@@ -66,10 +66,11 @@ jobs:
           # 使用 GitHub Actions 內建變數組合執行紀錄網址。
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
-          # 取得 UTC 時間，供 Discord Embed 顯示通知時間。
-          timestamp="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          # 取得 Unix 時間戳記，讓 Discord 依使用者的時區顯示通知時間。
+          timestamp="$(date +%s)"
 
           # 建立 Discord Embed JSON，並停用自動提及。
+          # fields 的 inline 設為 false，讓欄位依序垂直排列。
           # -n 不讀取輸入，直接產生 JSON。
           # --arg status 傳入執行狀態字串。
           # --argjson color 傳入 Embed 顏色整數。
@@ -77,7 +78,7 @@ jobs:
           # --arg source 傳入分支或 Tag 名稱字串。
           # --arg actor 傳入本次觸發者帳號字串。
           # --arg run_url 傳入執行紀錄網址字串。
-          # --arg timestamp 傳入 ISO 8601 格式的 UTC 時間字串。
+          # --arg timestamp 傳入以秒為單位的 Unix 時間戳記。
           jq -n \
             --arg status "$status" \
             --argjson color "$color" \
@@ -89,16 +90,41 @@ jobs:
             '{
               embeds: [
                 {
+                  title: "📢 系統通知",
+                  description: "**GitHub Actions**",
                   color: $color,
-                  description: ([
-                    "**執行狀態**　\($status)",
-                    "",
-                    "**專案**　\($project)",
-                    "**來源**　\($source)",
-                    "**觸發者**　\($actor)",
-                    "**執行紀錄**　[查看 GitHub Actions](\($run_url))"
-                  ] | join("\n")),
-                  timestamp: $timestamp
+                  fields: [
+                    {
+                      name: "📦 專案",
+                      value: $project,
+                      inline: false
+                    },
+                    {
+                      name: "🌐 來源",
+                      value: $source,
+                      inline: false
+                    },
+                    {
+                      name: "ℹ️ 執行狀態",
+                      value: $status,
+                      inline: false
+                    },
+                    {
+                      name: "👤 觸發者",
+                      value: $actor,
+                      inline: false
+                    },
+                    {
+                      name: "🔗 執行紀錄",
+                      value: "[查看 GitHub Actions](\($run_url))",
+                      inline: false
+                    },
+                    {
+                      name: "⏰ 通知時間",
+                      value: "<t:\($timestamp):S>",
+                      inline: false
+                    }
+                  ]
                 }
               ],
               allowed_mentions: {
