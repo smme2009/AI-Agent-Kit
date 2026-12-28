@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `create-pr` skill 不再要求在 PR 說明末尾加上 AI 協助標示。仍需揭露的使用端專案，
+  可在自己的 AGENTS.md、貢獻指南或 PR 範本中規定。
+
 ## [0.6.3] - 2026-12-22
 
 ### Added
