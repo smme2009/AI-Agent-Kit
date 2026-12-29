@@ -23,8 +23,8 @@
 | `commit` | 檢查差異與暫存區，依目的分批提交並撰寫 commit 訊息。 |
 | `create-issue` | 從自由輸入或當前討論起草 Issue，逐步確認後透過 GitHub CLI 建立。 |
 | `interactive-form` | 供其他 skills 共用的表單呈現、操作與回傳規則。 |
-| `create-pr` | 撰寫 PR 內容、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
-| `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，並透過 GitHub CLI 合併。 |
+| `create-pr` | 撰寫 PR 內容、確認相關 Issue、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
+| `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，透過 GitHub CLI 合併，並確認已解決的 Issue 是否關閉。 |
 | `release` | 準備版本與 CHANGELOG，接續完成發布 PR、tag 與 GitHub Release。 |
 | `init-github-labels` | 初始化五個共用標籤、遷移同義標籤、清理未使用的標籤並回報結果。 |
 
