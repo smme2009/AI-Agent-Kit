@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-29
+
 ### Added
 
 - 新增 `handle-issue` skill，可從開啟中的 Issue 選擇或指定編號，確認負責人、建立工作分支，
