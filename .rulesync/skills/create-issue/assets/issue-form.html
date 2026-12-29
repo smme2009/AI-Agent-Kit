@@ -185,13 +185,18 @@
     const label = document.createElement('strong');
     label.textContent = '目標儲存庫';
     repository.append(label, ` ${values.repository}`);
+    const labels = document.createElement('p');
+    labels.className = 'issue-preview';
+    const labelsHeading = document.createElement('strong');
+    labelsHeading.textContent = '標籤';
+    labels.append(labelsHeading, ` ${values.labels.join('、') || '不加標籤'}`);
     const title = document.createElement('h3');
     title.className = 'issue-preview';
     title.textContent = values.title;
     const body = document.createElement('pre');
     body.className = 'issue-preview';
     body.textContent = values.body;
-    fields.append(repository, title, body);
+    fields.append(repository, labels, title, body);
     addAction('修改草稿', 'revise-preview');
     addAction('建立 GitHub Issue', 'create', 'confirm');
   }
