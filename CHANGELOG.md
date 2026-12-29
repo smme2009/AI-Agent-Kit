@@ -8,6 +8,8 @@
 
 - `create-pr` skill 不再要求在 PR 說明末尾加上 AI 協助標示。仍需揭露的使用端專案，
   可在自己的 AGENTS.md、貢獻指南或 PR 範本中規定。
+- `create-pr` 建立 PR 前會找出相關的開啟中 Issue，詢問要標示為解決、只附連結或不連結。
+- `merge-pr` 在 PR 合併後檢查其解決的 Issue，仍開啟時詢問是否關閉，並在完成回報說明結果。
 
 ### Fixed
 
