@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- 新增 `handle-issue` skill，可從開啟中的 Issue 選擇或指定編號，確認負責人、建立工作分支，
+  實作後逐項核對完成條件。建立分支前若有未提交變更，會先詢問處理方式。以 `--skills` 篩選時，
+  一併指定 `git-branch` 與 `commit`。
+
 ### Changed
 
 - `create-pr` skill 不再要求在 PR 說明末尾加上 AI 協助標示。仍需揭露的使用端專案，
