@@ -13,9 +13,9 @@ node "$skill_dir/scripts/render-form.mjs" "$form_input" "$form_output"
 | `intake` | `description` 可省略以顯示空白表單，送出前必填。 | `draft` |
 | `draft` | `background`、`expected` 必填，`reproduction` 選填。 | `revise-draft` 或 `approve-draft` |
 | `criteria` | `criteria` 為字串陣列，可為空。 | `review-criteria` |
-| `preview` | `repository`、`title`、`body` 皆必填。 | `revise-preview` 或 `create` |
+| `preview` | `repository`、`title`、`body` 必填。`labels` 為字串陣列，選填，省略或空陣列表示不加標籤。 | `revise-preview` 或 `create` |
 
-表單回傳 `{ viewId, stage, action, values }`。處理 `create` 前，核對表單識別碼、儲存庫、標題及內文皆與最新預覽一致，並記錄發布結果以防重複建立。
+表單回傳 `{ viewId, stage, action, values }`。處理 `create` 前，核對表單識別碼、儲存庫、標籤、標題及內文皆與最新預覽一致，並記錄發布結果以防重複建立。
 
 ## 接上對話回傳
 

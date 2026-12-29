@@ -45,6 +45,14 @@ if (optionalField) {
   values[optionalField] = value;
 }
 
+if (input.stage === 'preview') {
+  const labels = input.labels ?? [];
+  if (!Array.isArray(labels) || labels.some((item) => typeof item !== 'string' || !item.trim())) {
+    throw new Error('labels must be an array of nonempty strings.');
+  }
+  values.labels = labels;
+}
+
 const viewId = `issue-form-${randomUUID()}`;
 const escapedConfig = JSON.stringify({ viewId, stage: input.stage, values })
   .replaceAll('&', '&amp;')
