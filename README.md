@@ -22,6 +22,7 @@
 | `git-branch` | 準備工作分支、檢查遠端狀態，以及同步或合併本機分支。 |
 | `commit` | 檢查差異與暫存區，依目的分批提交並撰寫 commit 訊息。 |
 | `create-issue` | 從自由輸入或當前討論起草 Issue，逐步確認後透過 GitHub CLI 建立。 |
+| `handle-issue` | 選擇並認領開啟中的 Issue，建立工作分支、實作並逐項核對完成條件。 |
 | `interactive-form` | 供其他 skills 共用的表單呈現、操作與回傳規則。 |
 | `create-pr` | 撰寫 PR 內容、確認相關 Issue、推薦標籤與負責人，並透過 GitHub CLI 建立 PR。 |
 | `merge-pr` | 檢查合併條件與 CHANGELOG 的待發布條目，透過 GitHub CLI 合併，並確認已解決的 Issue 是否關閉。 |
@@ -38,6 +39,9 @@
 
 用 [`create-issue`](.rulesync/skills/create-issue/SKILL.md) 從自由描述開始，或請它整理剛討論的內容。前文足夠時，直接進入預填的初稿，再確認完成條件並查看完整預覽。看過最新預覽並確認建立後，才會送出 GitHub Issue。
 只安裝 `create-issue` 也能用文字完成流程。
+
+用 [`handle-issue`](.rulesync/skills/handle-issue/SKILL.md) 從開啟中的 Issue 挑一個處理，或直接指定編號。
+它依 `git-branch` 建立工作分支，實作後回報完成條件的核對結果；提交與建立 PR 由使用者決定。
 
 ## 在其他專案使用
 
